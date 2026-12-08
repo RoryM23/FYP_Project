@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Dapper;
 using Dapper.Contrib.Extensions;
 using FYP_Project.ViewModels;
 using FYP_Project.Models;
@@ -21,7 +22,7 @@ namespace FYP_Project.Controllers
 
             if (email == null)
             {
-                return View("Index");
+                return RedirectToAction("Index", "LogIn");
             }
             else
             {
@@ -44,7 +45,7 @@ namespace FYP_Project.Controllers
 
             if (email == null)
             {
-                return View("Index");
+                return RedirectToAction("Index", "LogIn");
             }
             else
             {
@@ -76,7 +77,7 @@ namespace FYP_Project.Controllers
             ChallengeType = ChallengeType.Replace('x', char.Parse(Amount));
             using (var db = DbHelper.GetConnection())
             {
-                viewModel.EditableChallenge.ChallengeID = viewModel.Challenges.Count;
+                viewModel.EditableChallenge.ChallengeID = db.QuerySingle<int>("SELECT COALESCE(MAX(ChallengeID), 0) + 1 FROM Challenges");
                 viewModel.EditableChallenge.ChallengerTeamID = viewModel.EditablePlayer.TeamID;
                 viewModel.EditableChallenge.ChallengeType = ChallengeType;
                 viewModel.EditableChallenge.ChallengeDate = System.DateTime.Now;

@@ -75,7 +75,7 @@ namespace FYP_Project.Controllers
                 {
                     if (viewModel.EditableCollege.CollegeID == null)
                     {
-                        viewModel.EditableCollege.CollegeID = viewModel.Colleges.Count;
+                        viewModel.EditableCollege.CollegeID = db.QuerySingle<int>("SELECT COALESCE(MAX(CollegeID), 0) + 1 FROM Colleges");
                         db.Insert<College>(viewModel.EditableCollege);
                     }
                     else

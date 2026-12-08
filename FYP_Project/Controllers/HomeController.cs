@@ -5,6 +5,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using FYP_Project.ViewModels;
 using Microsoft.AspNetCore.Http;
+using System.Diagnostics;
+using FYP_Project.Models;
 
 namespace FYP_Project.Controllers
 {
@@ -32,6 +34,15 @@ namespace FYP_Project.Controllers
                 }
                 return View("Index", viewModel);
             }
+
+        }
+
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }

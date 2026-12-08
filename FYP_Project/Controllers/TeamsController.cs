@@ -90,7 +90,7 @@ namespace FYP_Project.Controllers
             {
                 if (viewModel.EditableTeam.TeamID == null)
                 {
-                    viewModel.EditableTeam.TeamID = viewModel.Teams.Count;
+                    viewModel.EditableTeam.TeamID = db.QuerySingle<int>("SELECT COALESCE(MAX(TeamID), 0) + 1 FROM Teams");
                     viewModel.EditableTeam.GameID = Int32.Parse(Request.Form["TeamGame"]);
                     foreach(var college in viewModel.Colleges)
                     {
@@ -264,7 +264,7 @@ namespace FYP_Project.Controllers
             {
                 if (viewModel.EditablePlayer.TeamID == null)
                 {
-                    viewModel.EditableJoinRequest.RequestID = viewModel.joinRequests.Count;
+                    viewModel.EditableJoinRequest.RequestID = db.QuerySingle<int>("SELECT COALESCE(MAX(RequestID), 0) + 1 FROM JoinRequests");
                     viewModel.EditableJoinRequest.PlayerID = viewModel.EditablePlayer.PlayerID;
                     viewModel.EditableJoinRequest.Completed = 0;
                     foreach(var team in viewModel.Teams)

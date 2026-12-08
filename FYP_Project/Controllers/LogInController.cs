@@ -35,7 +35,7 @@ namespace FYP_Project.Controllers
             {
                 if (viewModel.EditablePlayer.PlayerID == null)
                 {
-                    viewModel.EditablePlayer.PlayerID = viewModel.Players.Count;
+                    viewModel.EditablePlayer.PlayerID = db.QuerySingle<int>("SELECT COALESCE(MAX(PlayerID), 0) + 1 FROM Players");
                     viewModel.EditablePlayer.UserType = "Player";
                     viewModel.EditablePlayer.Captain = 0;
                     viewModel.EditablePlayer.TeamID = null;

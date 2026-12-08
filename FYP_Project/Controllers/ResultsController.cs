@@ -20,17 +20,16 @@ namespace FYP_Project.Controllers
             string email = HttpContext.Session.GetString("emailAddress");
             if (email == null)
             {
-                return View("Index", viewModel);
+                return RedirectToAction("Index", "LogIn");
             }
             else
             {
-                foreach (var player in viewModel.Players)
+                viewModel.EditablePlayer = viewModel.Players.FirstOrDefault(player => email == player.emailAddress);
+                if (viewModel.EditablePlayer == null)
                 {
-                    if (email == player.emailAddress)
-                    {
-                        viewModel.EditablePlayer = player;
-                    }
+                    return RedirectToAction("Index", "LogIn");
                 }
+
                 return View("Index", viewModel);
             }
         }
@@ -229,7 +228,7 @@ namespace FYP_Project.Controllers
 
             using (var db = DbHelper.GetConnection())
             {
-                viewModel.EditableResult.ResultID = viewModel.Results.Count;
+                viewModel.EditableResult.ResultID = db.QuerySingle<int>("SELECT COALESCE(MAX(ResultID), 0) + 1 FROM Results");
                 viewModel.EditableResult.Team1ID = Team1ID;
                 viewModel.EditableResult.Team2ID = Team2ID;
                 viewModel.EditableResult.Group = group;
